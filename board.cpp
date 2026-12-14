@@ -5,7 +5,7 @@
 void init_board(int board[BOARD_SIZE][BOARD_SIZE]) {
     for (int i = 0; i < BOARD_SIZE; ++i) {
         for (int j = 0; j < BOARD_SIZE; ++j) {
-            board[i][j] = EMPTY; // Alle anderen Felder auf EMPTY setzen
+            board[i][j] = EMPTY; 
         }
     }
 
@@ -15,3 +15,22 @@ void init_board(int board[BOARD_SIZE][BOARD_SIZE]) {
     board[4][3] = GREEN;
 }
 
+void display_board(const int board[BOARD_SIZE][BOARD_SIZE]) {
+    std::cout << "  ";
+    for (int j = 0; j < BOARD_SIZE; ++j) {
+        std::cout << char('A' + j) << " "; // Spaltenbeschriftung A-H
+    }
+    std::cout << std::endl;
+    for (int i = 0; i < BOARD_SIZE; ++i) {
+        std::cout << i + 1 << " "; // Zeilenbeschriftung 1-8
+        for (int j = 0; j < BOARD_SIZE; ++j) {
+            if (board[i][j] == EMPTY) {
+                std::cout << "O "; // Leeres Feld
+            }
+            else {
+                std::cout << "X "; // Belegtes Feld
+            }
+        }
+        std::cout << std::endl;
+    }
+}
