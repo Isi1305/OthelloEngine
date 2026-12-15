@@ -33,4 +33,8 @@ void display_board(const int board[BOARD_SIZE][BOARD_SIZE]) {
         }
         std::cout << std::endl;
     }
+
+    std::cout << "\033[33m" << "X " << "\033[0m"; // Orange/Gelb, dann zurücksetzen
+    std::cout << "\033[32m"  << "X " << "\033[0m"; // Grün, dann zurücksetzen]"
+
 }

@@ -10,4 +10,7 @@ const int GREEN = 2;
 void init_board(int board[BOARD_SIZE][BOARD_SIZE]);
 void display_board(const int board[BOARD_SIZE][BOARD_SIZE]);
 
+const char* COLOR_ORANGE = "\033[33m"; // ANSI-Farbcode für Orange/Gelb
+const char* COLOR_GREEN = "\033[32m";  // ANSI-Farbcode für Grün
+
 #endif // BOARD_H
