@@ -1,1 +1,45 @@
 #include "rules.h"
+
+static bool is_on_board(int row, int col) {
+    return row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE;
+}
+
+bool is_valid_move(const int board[BOARD_SIZE][BOARD_SIZE], int row, int col, int player) {
+    // Liegt row/col innerhalb des Bretts (0 bis 7)? Sonst false.
+    if (!is_on_board(row, col)) {
+        return false;
+    }
+
+    // Ist das Feld leer? Sonst false.
+    if (board[row][col] != EMPTY) {
+        return false;
+    }
+
+    // Für jede der 8 Richtungen: Folgt direkt ein gegnerischer Stein, und kommt danach (nach einem oder mehreren gegnerischen) ein eigener Stein? Wenn ja für mindestens eine Richtung, dann true.
+    int opponent = (player == ORANGE) ? GREEN : ORANGE; // GREEN, wenn player ORANGE ist, sonst ORANGE
+    for (int dr = -1; dr <= 1; ++dr) {
+    for (int dc = -1; dc <= 1; ++dc) {
+        if (dr == 0 && dc == 0) {
+            continue; // keine Richtung, überspringen
+        }
+
+        int r = row + dr;
+        int c = col + dc;
+        int count = 0;
+
+        // Gegnerische Steine in dieser Richtung zählen
+        while (is_on_board(r, c) && board[r][c] == opponent) {
+            ++count;
+            r += dr;
+            c += dc;
+        }
+
+        // Mindestens ein Gegner, danach im Brett und ein eigener Stein?
+        if (count > 0 && is_on_board(r, c) && board[r][c] == player) {
+            return true;
+        }
+    }
+}
+
+// Sonst false.
+return false;
