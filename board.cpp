@@ -27,14 +27,13 @@ void display_board(const int board[BOARD_SIZE][BOARD_SIZE]) {
             if (board[i][j] == EMPTY) {
                 std::cout << "O "; // Leeres Feld
             }
+            else if (board[i][j] == ORANGE) {
+                std::cout << COLOR_ORANGE << "X " << COLOR_RESET; // Orange, dann zurücksetzen
+            }
             else {
-                std::cout << "X "; // Belegtes Feld
+                std::cout << COLOR_GREEN << "X " << COLOR_RESET; // Grün, dann zurücksetzen
             }
         }
         std::cout << std::endl;
     }
-
-    std::cout << "\033[33m" << "X " << "\033[0m"; // Orange/Gelb, dann zurücksetzen
-    std::cout << "\033[32m"  << "X " << "\033[0m"; // Grün, dann zurücksetzen]"
-
 }
