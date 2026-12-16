@@ -22,6 +22,12 @@ int main() {
     assert(!is_valid_move(board, 0, 0, ORANGE)); // kein eingeschlossener gegnerischer Stein
     assert(!is_valid_move(board, 2, 3, ORANGE)); // kein eingeschlossener gegnerischer Stein (Das Nachbarfeld darunter ([3][3]) ist ein eigener Stein, kein Gegner)
 
+    init_board(board);
+    make_move(board, 2, 4, ORANGE); // ORANGE macht einen gültigen Zug bei (2,4)
+    assert(board[2][4] == ORANGE); // Überprüfen, ob der Stein korrekt gesetzt wurde
+    assert(board[3][4] == ORANGE); // Überprüfen, ob der gegnerische Stein korrekt umgedreht wurde
+    assert(board[4][3] == GREEN); // Überprüfen, dass der nicht betroffene Stein unverändert bleibt
+
     return 0;
 }
 
