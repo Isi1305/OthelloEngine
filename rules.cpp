@@ -73,3 +73,14 @@ void make_move(int board[BOARD_SIZE][BOARD_SIZE], int row, int col, int player) 
         }
     }
 }
+
+bool has_valid_moves(const int board[BOARD_SIZE][BOARD_SIZE], int player) {
+    for (int row = 0; row < BOARD_SIZE; ++row) {
+        for (int col = 0; col < BOARD_SIZE; ++col) {
+            if (is_valid_move(board, row, col, player)) {
+                return true; // Gültiger Zug gefunden
+            }
+        }
+    }
+    return false; // Kein gültiger Zug gefunden
+}
