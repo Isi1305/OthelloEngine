@@ -3,6 +3,14 @@
 #include "board.h"
 #include "rules.h"
 
+static void clear_board(int board[BOARD_SIZE][BOARD_SIZE]) {
+    for (int i = 0; i < BOARD_SIZE; ++i) {
+        for (int j = 0; j < BOARD_SIZE; ++j) {
+            board[i][j] = EMPTY;
+        }
+    }
+}
+
 int main() {
     int row, col;
     assert(parse_move("3E", row, col) && row == 2 && col == 4); // Test für gültigen Zug
@@ -27,6 +35,26 @@ int main() {
     assert(board[2][4] == ORANGE); // Überprüfen, ob der Stein korrekt gesetzt wurde
     assert(board[3][4] == ORANGE); // Überprüfen, ob der gegnerische Stein korrekt umgedreht wurde
     assert(board[4][3] == GREEN); // Überprüfen, dass der nicht betroffene Stein unverändert bleibt
+
+    // Test für das Umdrehen von Steinen in mehreren Richtungen
+    clear_board(board);
+    board[4][3] = GREEN;
+    board[3][4] = GREEN;
+    board[2][4] = ORANGE;
+    board[4][2] = ORANGE;
+    
+    make_move(board, 4, 4, ORANGE);
+    assert(board[3][4] == ORANGE);
+    assert(board[4][3] == ORANGE);
+
+    // Randfeld-Test: Ein gültiger Zug am Rand des Bretts
+    clear_board(board);
+    board[3][2] = ORANGE;
+    board[3][1] = GREEN;
+    make_move(board, 3, 0, ORANGE);
+    assert(board[3][0] == ORANGE);
+    assert(board[3][1] == ORANGE); // Überprüfen, ob der gegnerische Stein korrekt umgedreht wurde
+    assert(board[3][2] == ORANGE); // Überprüfen, dass der eigene Stein unverändert bleibt
 
     return 0;
 }
