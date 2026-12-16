@@ -56,6 +56,16 @@ int main() {
     assert(board[3][1] == ORANGE); // Überprüfen, ob der gegnerische Stein korrekt umgedreht wurde
     assert(board[3][2] == ORANGE); // Überprüfen, dass der eigene Stein unverändert bleibt
 
+    // Test für has_valid_moves
+    init_board(board);
+    assert(has_valid_moves(board, ORANGE)); // Test, ob ORANGE noch gültige Züge hat
+    assert(has_valid_moves(board, GREEN)); // Test, ob GREEN noch gültige Züge hat
+
+    clear_board(board);
+    assert(!has_valid_moves(board, ORANGE)); // Test, ob ORANGE keine gültigen Züge hat
+    assert(!has_valid_moves(board, GREEN)); // Test, ob GREEN keine gültigen Züge hat
+
+
     return 0;
 }
 
