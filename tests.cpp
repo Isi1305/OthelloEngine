@@ -84,6 +84,18 @@ int main() {
     full_board(board);
     assert(check_game_over(board));
 
+    // Test für count_stones to find a winner
+    init_board(board);
+    int orange, green;
+    count_stones(board, orange, green);
+    assert(orange == 2);
+    assert(green == 2);
+
+    clear_board(board);
+    count_stones(board, orange, green);
+    assert(orange == 0);
+    assert(green == 0);
+
     return 0;
 }
 
