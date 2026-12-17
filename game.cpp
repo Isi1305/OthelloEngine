@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <cctype>
+#include "rules.h"
 
 bool parse_move(const std::string& input, int& row, int& col) {
     if (input.length() == 2) {
@@ -32,4 +33,29 @@ bool get_move(int& row, int& col) {
         }
     }
     return false; // Ungültiges Format
+}
+
+void play_game() {
+    int board[BOARD_SIZE][BOARD_SIZE];
+    init_board(board);
+    int player = ORANGE;
+
+    //  Die Schleife läuft, solange das Spiel nicht vorbei ist.
+    while (!check_game_over(board)) {
+        display_board(board);
+
+        if (player == ORANGE) {
+            std::cout << "Orange ist am Zug" << std::endl;
+        }
+        else {
+            std::cout << "Green ist am Zug" << std::endl;
+        }
+
+        if (player == ORANGE) {
+            player = GREEN;
+        }
+        else {
+            player = ORANGE;
+        }
+    }
 }

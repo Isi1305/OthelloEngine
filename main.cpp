@@ -1,8 +1,6 @@
-#include "board.h"
+#include "game.h"
 
 int main() {
-    int board[BOARD_SIZE][BOARD_SIZE];
-    init_board(board);
-    display_board(board);
+    play_game();
     return 0;
 }
