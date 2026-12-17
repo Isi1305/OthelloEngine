@@ -9,6 +9,7 @@ const int GREEN = 2;
 
 void init_board(int board[BOARD_SIZE][BOARD_SIZE]);
 void display_board(const int board[BOARD_SIZE][BOARD_SIZE]);
+void count_stones(const int board[BOARD_SIZE][BOARD_SIZE], int& orange, int& green);
 
 const char* const COLOR_ORANGE = "\033[38;5;208m"; // 256-Farbcode für Orange
 const char* const COLOR_GREEN = "\033[32m";  // ANSI-Farbcode für Grün

@@ -37,3 +37,19 @@ void display_board(const int board[BOARD_SIZE][BOARD_SIZE]) {
         std::cout << std::endl;
     }
 }
+
+void count_stones(const int board[BOARD_SIZE][BOARD_SIZE], int& orange, int& green) {
+    orange = 0;
+    green = 0;
+
+    for (int i = 0; i < BOARD_SIZE; ++i) {
+        for (int j = 0; j < BOARD_SIZE; ++j) {
+            if (board[i][j] == ORANGE) {
+                ++ orange;
+            }
+            else if (board[i][j] == GREEN) {
+                ++ green;
+            }
+        }
+    }
+}
