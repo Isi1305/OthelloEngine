@@ -84,3 +84,10 @@ bool has_valid_moves(const int board[BOARD_SIZE][BOARD_SIZE], int player) {
     }
     return false; // Kein gültiger Zug gefunden
 }
+
+bool check_game_over(const int board[BOARD_SIZE][BOARD_SIZE]) {
+    if (!has_valid_moves(board, ORANGE) && !has_valid_moves(board, GREEN)) {
+        return true; // Spiel vorbei
+    }
+    return false; // Spiel läuft weiter
+}
