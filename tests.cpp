@@ -11,6 +11,14 @@ static void clear_board(int board[BOARD_SIZE][BOARD_SIZE]) {
     }
 }
 
+static void full_board(int board[BOARD_SIZE][BOARD_SIZE]) {
+    for (int i = 0; i < BOARD_SIZE; ++i) {
+        for (int j = 0; j < BOARD_SIZE; ++j) {
+            board[i][j] = ORANGE;
+        }
+    }
+}
+
 int main() {
     int row, col;
     assert(parse_move("3E", row, col) && row == 2 && col == 4); // Test für gültigen Zug
@@ -65,6 +73,16 @@ int main() {
     assert(!has_valid_moves(board, ORANGE)); // Test, ob ORANGE keine gültigen Züge hat
     assert(!has_valid_moves(board, GREEN)); // Test, ob GREEN keine gültigen Züge hat
 
+
+    // Test für check_game_over
+    init_board(board);
+    assert(!check_game_over(board));
+
+    clear_board(board);
+    assert(check_game_over(board));
+
+    full_board(board);
+    assert(check_game_over(board));
 
     return 0;
 }
