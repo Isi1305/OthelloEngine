@@ -53,11 +53,24 @@ void play_game() {
             std::cout << "Green ist am Zug" << std::endl;
         }
 
+        // Aussetzen, wenn der Spieler keinen gültigen Zug hat
+        if (!has_valid_moves(board, player)) {
+            std::cout << "Aussetzen." << std::endl;
+            if (player == ORANGE) {
+                player = GREEN;
+            }
+            else {
+                player = ORANGE;
+            }
+            continue;
+        }
+
         // Zug einlesen, bis er gültig ist
         int row, col;
         bool valid = false; // merkt sich, ob schon ein brauchbarer Zug da ist
         while (!valid) {
             std::cout << "Zug eingeben (z. B. 3E):" << std::endl;
+
             if (get_move(row, col) && is_valid_move(board, row, col, player)) {
                 valid = true; // Zug ist in Ordnung, die Schleife endet
             }
