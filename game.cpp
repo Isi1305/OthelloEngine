@@ -22,17 +22,7 @@ bool parse_move(const std::string& input, int& row, int& col) {
 bool get_move(int& row, int& col) {
     std::string input; 
     std::getline(std::cin, input); // Eingabezeile einlesen
-    if (input.length() == 2) {
-        char col_char = std::toupper(input[1]); // Spaltenbuchstabe in Großbuchstabe umwandeln
-        if (col_char >= 'A' && col_char <= 'H') {
-            row = input[0] - '1'; // Zeile in Index umwandeln (0-7)
-            col = col_char - 'A'; // Spalte in Index umwandeln (0-7)
-            if (row >= 0 && row < BOARD_SIZE) {
-                return true; // Gültiges Format
-            }
-        }
-    }
-    return false; // Ungültiges Format
+    return parse_move(input, row, col);
 }
 
 void play_game() {
