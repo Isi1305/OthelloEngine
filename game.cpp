@@ -40,10 +40,12 @@ void play_game() {
     init_board(board);
     int player = ORANGE;
 
-    //  Die Schleife läuft, solange das Spiel nicht vorbei ist.
+    // Die Schleife läuft, solange das Spiel nicht vorbei ist.
     while (!check_game_over(board)) {
+        // 1. Brett anzeigen
         display_board(board);
 
+        // Ausgeben, wer dran ist
         if (player == ORANGE) {
             std::cout << "Orange ist am Zug" << std::endl;
         }
@@ -51,6 +53,23 @@ void play_game() {
             std::cout << "Green ist am Zug" << std::endl;
         }
 
+        // Zug einlesen, bis er gültig ist
+        int row, col;
+        bool valid = false; // merkt sich, ob schon ein brauchbarer Zug da ist
+        while (!valid) {
+            std::cout << "Zug eingeben (z. B. 3E):" << std::endl;
+            if (get_move(row, col) && is_valid_move(board, row, col, player)) {
+                valid = true; // Zug ist in Ordnung, die Schleife endet
+            }
+            else {
+                std::cout << "Kein gueltiger Zug!" << std::endl;
+            }
+        }
+
+        // Zug ausführen
+        make_move(board, row, col, player);
+
+        // Spieler wechseln
         if (player == ORANGE) {
             player = GREEN;
         }
