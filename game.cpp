@@ -42,7 +42,7 @@ void play_game() {
 
     // Die Schleife läuft, solange das Spiel nicht vorbei ist.
     while (!check_game_over(board)) {
-        // 1. Brett anzeigen
+        // Brett anzeigen
         display_board(board);
 
         // Ausgeben, wer dran ist
