@@ -6,17 +6,25 @@
 #include "rules.h"
 
 bool parse_move(const std::string& input, int& row, int& col) {
-    if (input.length() == 2) {
-        char col_char = std::toupper(input[1]); // Spaltenbuchstabe in Großbuchstabe umwandeln
+    // Leerzeichen aus der Eingabe entfernen
+    std::string cleaned;
+    for (std::size_t i = 0; i < input.length(); ++i) {
+        if (!std::isspace(input[i])) {
+            cleaned += input[i];
+        }
+    }
+
+    if (cleaned.length() == 2) {
+        char col_char = std::toupper(cleaned[1]);
         if (col_char >= 'A' && col_char <= 'H') {
-            row = input[0] - '1'; // Zeile in Index umwandeln (0-7)
-            col = col_char - 'A'; // Spalte in Index umwandeln (0-7)
+            row = cleaned[0] - '1';
+            col = col_char - 'A';
             if (row >= 0 && row < BOARD_SIZE) {
-                return true; // Gültiges Format
+                return true;
             }
         }
     }
-    return false; // Ungültiges Format
+    return false;
 }
 
 bool get_move(int& row, int& col) {
