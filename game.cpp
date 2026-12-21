@@ -4,6 +4,7 @@
 #include <string>
 #include <cctype>
 #include "rules.h"
+#include "logger.h"
 
 bool parse_move(const std::string& input, int& row, int& col) {
     // Leerzeichen aus der Eingabe entfernen
@@ -36,6 +37,7 @@ bool get_move(int& row, int& col) {
 void play_game() {
     int board[BOARD_SIZE][BOARD_SIZE];
     init_board(board);
+    clear_log();
     int player = ORANGE;
 
     // Die Schleife läuft, solange das Spiel nicht vorbei ist.
@@ -79,6 +81,7 @@ void play_game() {
 
         // Zug ausführen
         make_move(board, row, col, player);
+        log_move(player, row, col);
 
         // Spieler wechseln
         if (player == ORANGE) {
