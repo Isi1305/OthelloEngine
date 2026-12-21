@@ -18,7 +18,7 @@ Spielregeln:
 
 **Voraussetzungen:** C++17-Compiler (g++), getestet unter Windows mit MSYS2.
 
-**Bauen und Starten**: 
+**Bauen und Starten**:\ 
 Bauen: .\build.bat, danach .\othello im Terminal (PowerShell). Alternativ der g++-Befehl in einem Codeblock.\
 Bedienung: Der Zug wird als Zeile und Spalte eingegeben, z. B. 3E. Orange beginnt. Leerzeichen und Kleinbuchstaben sind erlaubt.
 
