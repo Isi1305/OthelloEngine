@@ -28,6 +28,9 @@ int main() {
     assert(!parse_move("3", row, col));
     assert(!parse_move("3EE", row, col));
     assert(!parse_move("", row, col));
+    assert(parse_move("3E ", row, col) && row == 2 && col == 4);
+    assert(parse_move(" 3e", row, col) && row == 2 && col == 4);
+
 
     int board[BOARD_SIZE][BOARD_SIZE];
     init_board(board); // bringt das Brett in den Startzustand

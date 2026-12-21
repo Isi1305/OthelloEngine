@@ -88,4 +88,21 @@ void play_game() {
             player = ORANGE;
         }
     }
+    display_board(board);
+    int orange = 0;
+    int green = 0;
+    count_stones(board, orange, green); // Note to self: Beim Aufruf kein &. Das & steht nur in der Deklaration der Funktion, bei den Parametern.
+    std::cout << "Orange: " << orange << ", Gruen: " << green << std::endl;
+
+    // Gewinner ermitteln
+    if (orange > green) {
+        std::cout << "Orange hat gewonnen!" << std::endl;
+    }
+    else if (green > orange) {
+        std::cout << "Green hat gewonnen!" << std::endl;
+    }
+    else {
+        std::cout << "Unentschieden!" << std::endl;
+    }
 }
+
