@@ -22,8 +22,6 @@ Spielregeln:
 Bauen: .\build.bat, danach .\othello im Terminal (PowerShell). Alternativ der g++-Befehl in einem Codeblock.\
 Bedienung: Der Zug wird als Zeile und Spalte eingegeben, z. B. 3E. Orange beginnt. Leerzeichen und Kleinbuchstaben sind erlaubt.
 
-**Bedienung:** Eingabe im Format 3E (Zeile, Spalte), was die Farben bedeuten (Orange/Grün), Menü für Neues Spiel und Replay.
-
 **Tests:** test.bat ausführen. Keine Ausgabe heißt, alle Tests bestanden.
 
 **Projektstruktur:**
