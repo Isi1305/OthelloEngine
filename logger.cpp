@@ -22,6 +22,10 @@ void replay_game() {
     init_board(board);
 
     std::ifstream file("spielprotokoll.txt"); // Datei öffnen
+    if (!file) {
+        std::cout << "Kein Protokoll gefunden." << std::endl;
+        return;
+    }
     int player; // Variable für das Gelesene
     std::string move;
 
