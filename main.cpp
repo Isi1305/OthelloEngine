@@ -21,7 +21,7 @@ int main() {
             break;
         }
         else {
-            std::cout << "Bitte 1 oder 2 eingeben.";
+            std::cout << "Bitte 1 oder 2 eingeben." << std::endl;
         }
     }
 
